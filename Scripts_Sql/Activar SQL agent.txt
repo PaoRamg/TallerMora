@@ -1,0 +1,33 @@
+Si es SQL Server 2019
+
+1. Abramos el Configuration Manager correcto
+Presiona Windows + R y escribe:
+SQLServerManager15.msc
+
+
+En la ventana que se abre:
+1. Selecciona SQL Server Services.
+2. Busca SQL Server Agent (MSSQLSERVER) o SQL Server Agent (SQLEXPRESS).
+3. Haz clic derecho y selecciona Start.
+
+
+Verifica desde SSMS
+En el Explorador de objetos:
+1. Busca SQL Server Agent.
+2. Comprueba que tenga un ícono verde.
+3. Expande la carpeta.
+
+Comprueba que esté iniciado en una nueva consulta
+Ejecuta:
+
+SELECT
+    servicename,
+    status_desc,
+    startup_type_desc
+FROM sys.dm_server_services
+WHERE servicename LIKE '%SQL Server Agent%';
+
+Deberías obtener RUNNING.
+
+Crear la carpeta D:\SQLBackups
+luego ejecutar el bloque de la sección 9 del Script
