@@ -100,7 +100,7 @@ GRANT EXECUTE ON dbo.usp_RegistrarPago TO EncargadoRecepcion;
 GRANT EXECUTE ON dbo.usp_ConsultarPagosPorOrden TO EncargadoRecepcion;
 GO
 
-/* Mecanico: consulta ordenes/cat·logos y registra materiales solicitados/usados/devueltos. */
+/* Mecanico: consulta ordenes/cat√°logos y registra materiales solicitados/usados/devueltos. */
 GRANT SELECT ON dbo.OrdenTrabajo TO RolMecanico;
 GRANT SELECT ON dbo.DetalleOrdenServicio TO RolMecanico;
 GRANT SELECT ON dbo.Servicio TO RolMecanico;
