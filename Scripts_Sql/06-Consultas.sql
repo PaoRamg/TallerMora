@@ -1,7 +1,7 @@
 USE TallerMora
 
 /* ============================================================
-   1. CONSULTAS BÁSICAS
+   1. CONSULTAS BÃSICAS
    ============================================================ */
 
 -- 1.1 Listar todos los clientes activos.
@@ -30,7 +30,7 @@ FROM dbo.Insumo
 WHERE Nombre LIKE '%aceite%';
 
 
--- 1.5 Mostrar las órdenes pendientes.
+-- 1.5 Mostrar las Ã³rdenes pendientes.
 SELECT *
 FROM dbo.OrdenTrabajo
 WHERE Estado = 'Registrada';
@@ -53,7 +53,7 @@ INNER JOIN dbo.Motocicleta M
     ON C.IdCliente = M.IdCliente;
 
 
--- 2.2 Mostrar las órdenes de trabajo con los datos
+-- 2.2 Mostrar las Ã³rdenes de trabajo con los datos
 -- del cliente y su motocicleta.
 SELECT
     O.IdOrden,
@@ -71,7 +71,7 @@ INNER JOIN dbo.Cliente C
     ON M.IdCliente = C.IdCliente;
 
 
--- 2.3 Mostrar los servicios realizados y los mecánicos asignados.
+-- 2.3 Mostrar los servicios realizados y los mecÃ¡nicos asignados.
 SELECT
     O.IdOrden,
     S.NombreServicio,
@@ -99,7 +99,7 @@ INNER JOIN dbo.Proveedor P
 
 
 /* ============================================================
-   3. FUNCIONES DE AGREGACIÓN
+   3. FUNCIONES DE AGREGACIÃ“N
    ============================================================ */
 
 -- 3.1 Contar la cantidad de clientes registrados.
@@ -112,7 +112,7 @@ SELECT AVG(Precio) AS PrecioPromedio
 FROM dbo.Repuesto;
 
 
--- 3.3 Mostrar el precio más alto y más bajo de los insumos.
+-- 3.3 Mostrar el precio mÃ¡s alto y mÃ¡s bajo de los insumos.
 SELECT
     MAX(Precio) AS PrecioMaximo,
     MIN(Precio) AS PrecioMinimo
@@ -128,7 +128,7 @@ FROM dbo.Compra;
    4. AGRUPAMIENTO (GROUP BY Y HAVING)
    ============================================================ */
 
--- 4.1 Contar cuántas motocicletas tiene cada cliente.
+-- 4.1 Contar cuÃ¡ntas motocicletas tiene cada cliente.
 SELECT
     C.IdCliente,
     C.Nombres,
@@ -143,7 +143,7 @@ GROUP BY
     C.Apellidos;
 
 
--- 4.2 Mostrar los proveedores que tienen más de una compra.
+-- 4.2 Mostrar los proveedores que tienen mÃ¡s de una compra.
 SELECT
     P.RazonSocial,
     COUNT(C.IdCompra) AS TotalCompras
@@ -222,7 +222,7 @@ WHERE Stock <= 5
 ORDER BY Stock ASC;
 
 
--- 6.2 Mostrar las órdenes que todavía tienen
+-- 6.2 Mostrar las Ã³rdenes que todavÃ­a tienen
 -- pagos pendientes o parciales.
 SELECT
     O.IdOrden,
@@ -251,7 +251,7 @@ INNER JOIN dbo.Pago P
 ORDER BY P.FechaPago DESC;
 
 
--- 6.4 Calcular cuánto dinero se ha recibido por cada orden.
+-- 6.4 Calcular cuÃ¡nto dinero se ha recibido por cada orden.
 SELECT
     O.IdOrden,
     COALESCE(SUM(P.Monto), 0) AS TotalPagado
